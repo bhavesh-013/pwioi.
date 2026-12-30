@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { MapPin, Menu, User, X } from "lucide-react";
+import { MapPin, Menu, UserCheck, X } from "lucide-react";
 import { CAMPUSES, SITE_CONFIG, type CampusId } from "@/config/site";
 import { useCampus } from "@/components/CampusProvider";
 
@@ -32,42 +32,42 @@ export function SiteHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/15 bg-[var(--campus-nav-bg)] text-white transition-colors duration-200">
+    <header className="sticky top-0 z-40 border-b border-[var(--campus-border)] bg-[var(--campus-surface)]">
       {/* Skip link for keyboard accessibility */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-[4px] focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--campus-dark)]"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-[var(--campus-primary)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
       >
         Skip to main content
       </a>
 
-      {/* Main Institutional Navbar */}
-      <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
-        <Link
-          href={buildCampusHref("/")}
-          className="flex min-h-[44px] items-center gap-3 rounded-[4px] pr-2 focus-visible:outline-white"
-          aria-label="PW Institute of Innovation Home"
-        >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] bg-white p-1">
+      {/* Primary Navigation Row */}
+      <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <div className="flex items-center gap-3">
+          <Link
+            href={buildCampusHref("/")}
+            className="flex min-h-[44px] items-center gap-2.5 rounded-md pr-2 text-left"
+            aria-label="PW Institute of Innovation Home"
+          >
             <img
               src={SITE_CONFIG.logoUrl}
-              alt="PWIOI official logo"
-              width={32}
-              height={32}
-              className="h-full w-full object-contain"
+              alt="PWIOI logo"
+              width={36}
+              height={36}
+              className="h-9 w-9 rounded-md border border-[var(--campus-border-subtle)] bg-white object-contain p-0.5"
             />
-          </span>
-          <span className="leading-tight">
-            <span className="block font-[family-name:var(--font-heading)] text-[17px] font-semibold tracking-tight text-white">
-              PWIOI
-            </span>
-            <span className="hidden text-[11px] font-normal tracking-wide text-white/80 sm:block">
-              Institute of Innovation
-            </span>
-          </span>
-        </Link>
+            <div className="leading-tight">
+              <span className="block font-[family-name:var(--font-jakarta)] text-base font-bold tracking-tight text-[var(--campus-dark)]">
+                PWIOI
+              </span>
+              <span className="hidden text-[11px] font-medium text-[var(--campus-text-muted)] sm:block">
+                Institute of Innovation
+              </span>
+            </div>
+          </Link>
+        </div>
 
-        {/* Desktop Nav — White text, subtle underline indicator, no heavy boxes */}
+        {/* Desktop Nav */}
         <nav
           aria-label="Primary navigation"
           className="hidden items-center gap-1 lg:flex"
@@ -79,8 +79,10 @@ export function SiteHeader() {
                 key={item.href}
                 href={buildCampusHref(item.href)}
                 aria-current={active ? "page" : undefined}
-                className={`nav-link-underline inline-flex min-h-[44px] items-center px-2.5 py-2 text-[15px] font-medium transition-colors focus-visible:outline-white ${
-                  active ? "text-white" : "text-white/85 hover:text-white"
+                className={`inline-flex min-h-[44px] items-center rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                  active
+                    ? "bg-[var(--campus-secondary)] font-semibold text-[var(--campus-dark)] underline decoration-[var(--campus-primary)] decoration-2 underline-offset-8"
+                    : "text-[var(--campus-text-muted)] hover:bg-[var(--campus-bg)] hover:text-[var(--campus-dark)]"
                 }`}
               >
                 {item.label}
@@ -89,13 +91,13 @@ export function SiteHeader() {
           })}
         </nav>
 
-        {/* Distinguishable Student Login CTA + Mobile Menu Button */}
+        {/* Actions & Mobile Toggle */}
         <div className="flex items-center gap-2">
           <Link
             href="/account"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] bg-white px-4 py-2 text-[15px] font-semibold text-[var(--campus-dark)] transition-colors hover:bg-[var(--campus-secondary)] focus-visible:outline-white"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[var(--campus-primary)] bg-[var(--campus-primary)] px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--campus-primary-hover)]"
           >
-            <User className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <UserCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span className="hidden sm:inline">Student Login</span>
             <span className="sm:hidden">Login</span>
           </Link>
@@ -105,10 +107,8 @@ export function SiteHeader() {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-primary-nav"
-            aria-label={
-              mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
-            }
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] border border-white/25 bg-white/10 text-white hover:bg-white/20 focus-visible:outline-white lg:hidden"
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-[var(--campus-border)] bg-[var(--campus-surface)] text-[var(--campus-dark)] lg:hidden"
           >
             {mobileMenuOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -119,18 +119,21 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* Integrated Campus Switcher Bar */}
-      <div className="border-t border-white/15 bg-[var(--campus-contrast-bg)]">
-        <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-3 px-4 py-1.5 sm:px-6">
-          <div className="hidden items-center gap-2 text-[12px] font-medium uppercase tracking-wider text-white/75 sm:flex">
-            <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Campus</span>
+      {/* Persistent Four-Campus Switcher Bar */}
+      <div className="border-t border-[var(--campus-border-subtle)] bg-[var(--campus-bg)]">
+        <div className="mx-auto flex max-w-[1280px] flex-col gap-2 px-4 py-2 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--campus-text-muted)]">
+            <MapPin
+              className="h-3.5 w-3.5 text-[var(--campus-primary)]"
+              aria-hidden="true"
+            />
+            <span>Campus View</span>
           </div>
 
           <div
             role="group"
             aria-label="Select campus view"
-            className="flex w-full items-center gap-1 overflow-x-auto sm:w-auto"
+            className="flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:pb-0"
           >
             {CAMPUSES.map((c) => {
               const selected = campus === c.id;
@@ -140,10 +143,10 @@ export function SiteHeader() {
                   type="button"
                   onClick={() => handleSelectCampus(c.id)}
                   aria-pressed={selected}
-                  className={`inline-flex min-h-[44px] shrink-0 items-center rounded-[4px] px-3 py-1.5 text-[14px] transition-colors focus-visible:outline-white ${
+                  className={`inline-flex min-h-[44px] shrink-0 items-center rounded-md border px-3.5 py-2 text-sm font-medium transition-colors ${
                     selected
-                      ? "bg-white font-semibold text-[var(--campus-dark)]"
-                      : "font-medium text-white/80 hover:bg-white/10 hover:text-white"
+                      ? "border-[var(--campus-primary)] bg-[var(--campus-primary)] font-semibold text-white"
+                      : "border-[var(--campus-border)] bg-[var(--campus-surface)] text-[var(--campus-dark)] hover:bg-[var(--campus-secondary)]"
                   }`}
                 >
                   <span className="sm:hidden">{c.shortLabel}</span>
@@ -155,12 +158,12 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* Accessible Mobile Navigation Drawer */}
+      {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <nav
           id="mobile-primary-nav"
           aria-label="Mobile navigation"
-          className="border-t border-white/15 bg-[var(--campus-contrast-bg)] px-4 py-3 lg:hidden"
+          className="border-t border-[var(--campus-border)] bg-[var(--campus-surface)] px-4 py-3 lg:hidden"
         >
           <ul className="grid gap-1">
             {navItems.map((item) => {
@@ -171,15 +174,15 @@ export function SiteHeader() {
                     href={buildCampusHref(item.href)}
                     onClick={() => setMobileMenuOpen(false)}
                     aria-current={active ? "page" : undefined}
-                    className={`flex min-h-[44px] items-center justify-between rounded-[4px] px-3 py-2 text-[15px] ${
+                    className={`flex min-h-[44px] items-center justify-between rounded-md px-3 py-2 text-base font-medium ${
                       active
-                        ? "bg-white/15 font-semibold text-white"
-                        : "font-medium text-white/85 hover:bg-white/10 hover:text-white"
+                        ? "bg-[var(--campus-secondary)] font-semibold text-[var(--campus-dark)]"
+                        : "text-[var(--campus-dark)] hover:bg-[var(--campus-bg)]"
                     }`}
                   >
                     <span>{item.label}</span>
                     {active && (
-                      <span className="text-[12px] font-semibold uppercase tracking-wider text-white/90">
+                      <span className="text-xs font-semibold text-[var(--campus-primary-on-secondary)]">
                         Active
                       </span>
                     )}
@@ -188,18 +191,18 @@ export function SiteHeader() {
               );
             })}
           </ul>
-          <div className="mt-3 flex flex-wrap gap-2 border-t border-white/15 pt-3 text-sm">
+          <div className="mt-3 flex flex-wrap gap-2 border-t border-[var(--campus-border-subtle)] pt-3 text-sm">
             <Link
-              href={buildCampusHref("/leaderboard")}
+              href="/leaderboard"
               onClick={() => setMobileMenuOpen(false)}
-              className="inline-flex min-h-[44px] items-center rounded-[4px] border border-white/25 px-3 py-2 font-medium text-white hover:bg-white/10"
+              className="inline-flex min-h-[44px] items-center rounded-md border border-[var(--campus-border)] px-3 py-2 font-medium text-[var(--campus-dark)]"
             >
               Club Leaderboard
             </Link>
             <Link
               href="/dashboard/admin"
               onClick={() => setMobileMenuOpen(false)}
-              className="inline-flex min-h-[44px] items-center rounded-[4px] border border-white/25 px-3 py-2 font-medium text-white hover:bg-white/10"
+              className="inline-flex min-h-[44px] items-center rounded-md border border-[var(--campus-border)] px-3 py-2 font-medium text-[var(--campus-dark)]"
             >
               Admin Queue
             </Link>

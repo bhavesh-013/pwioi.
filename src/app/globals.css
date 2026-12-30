@@ -87,6 +87,8 @@
 }
 
 :root {
+  --font-heading: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
   --font-jakarta: var(--font-heading);
   --font-inter: var(--font-body);
 
